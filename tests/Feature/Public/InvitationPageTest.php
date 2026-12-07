@@ -33,6 +33,7 @@ class InvitationPageTest extends TestCase
             ->assertOk()
             ->assertSee('Boda civil')
             ->assertSee('Diego')
+            ->assertSee('Leonorilda Zenteno')
             ->assertDontSee('Hannia');
     }
 

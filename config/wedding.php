@@ -17,9 +17,8 @@ return [
     'verse' => 'Sobre todo, vístanse de amor, que es el vínculo perfecto.',
     'verse_ref' => 'Colosenses 3:14',
 
-    // TODO: replace with the parents' real names.
-    'parents_groom' => 'Padres del novio',
-    'parents_bride' => 'Padres de la novia',
+    'parents_groom' => ['María de la Cruz Macías Alferes', 'José Manuel Luciano Carlos'],
+    'parents_bride' => ['Alejandro Álvarez Santos', 'Leonorilda Zenteno'],
 
     // TODO: Dana must send the final itinerary. Items flagged `civil` only show to guests invited to the civil ceremony.
     'itinerary' => [

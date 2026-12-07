@@ -88,8 +88,14 @@
         <section class="sec" style="background:var(--ivory);">
             <div class="max-w-lg mx-auto">
                 <p class="section-label mb-4 js-hidden" data-anim>Con la bendición de nuestros padres</p>
-                <p class="font-accent italic js-hidden" data-anim style="color:var(--olive);">{{ config('wedding.parents_groom') }}</p>
-                <p class="font-accent italic js-hidden" data-anim style="color:var(--olive);">{{ config('wedding.parents_bride') }}</p>
+                <p class="section-label mt-2 mb-1 js-hidden" data-anim>Padres del novio</p>
+                @foreach (config('wedding.parents_groom') as $parent)
+                    <p class="font-accent italic js-hidden" data-anim style="color:var(--olive);">{{ $parent }}</p>
+                @endforeach
+                <p class="section-label mt-6 mb-1 js-hidden" data-anim>Padres de la novia</p>
+                @foreach (config('wedding.parents_bride') as $parent)
+                    <p class="font-accent italic js-hidden" data-anim style="color:var(--olive);">{{ $parent }}</p>
+                @endforeach
                 <span class="section-rule my-8 js-hidden" data-anim></span>
                 <h2 class="js-hidden" data-anim style="font-family:'Pinyon Script',cursive;font-size:3.5rem;">¡Nos casamos!</h2>
                 @if ($invitation->personal_message)
