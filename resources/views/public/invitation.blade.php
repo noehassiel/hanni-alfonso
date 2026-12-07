@@ -84,6 +84,17 @@
             </div>
         </section>
 
+        {{-- Video de introducción --}}
+        <section id="video" class="sec" style="background:var(--green);">
+            <p class="section-label mb-3 js-hidden" data-anim style="color:rgba(255,255,255,.7);">Nuestra historia</p>
+            <div class="max-w-3xl mx-auto js-hidden" data-anim>
+                <video id="intro-video" controls playsinline preload="none" poster="{{ asset('img/video-poster.jpg') }}"
+                    style="width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;">
+                    <source src="{{ asset('video-intro-web.mp4') }}" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
         {{-- Introducción, padres --}}
         <section class="sec" style="background:var(--ivory);">
             <div class="max-w-lg mx-auto">
@@ -296,6 +307,12 @@
                 audio.muted = !audio.muted;
                 mute.textContent = audio.muted ? '✕' : '♪';
             });
+
+            // Pause the background music while the intro video plays
+            const vid = document.getElementById('intro-video');
+            let resumeMusic = false;
+            vid.addEventListener('play', () => { resumeMusic = !audio.paused; audio.pause(); });
+            vid.addEventListener('pause', () => { if (resumeMusic) audio.play().catch(() => {}); });
 
             let opened = false;
             overlay.addEventListener('click', function () {
