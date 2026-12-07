@@ -71,6 +71,17 @@
 
     <main id="main-content" style="opacity:0;">
 
+        {{-- Video de introducción --}}
+        <section id="video" class="sec" style="background:var(--green);min-height:100dvh;display:flex;flex-direction:column;justify-content:center;">
+            <p class="section-label mb-3 js-hidden" data-anim style="color:rgba(255,255,255,.7);">Nuestra historia</p>
+            <div class="max-w-3xl mx-auto js-hidden" data-anim>
+                <video id="intro-video" controls playsinline preload="auto" poster="{{ asset('img/video-poster.jpg') }}"
+                    style="width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;">
+                    <source src="{{ asset('video-intro-web.mp4') }}" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
         {{-- Foto y nombre --}}
         <section id="hero">
             <canvas id="leaves-canvas"></canvas>
@@ -81,17 +92,6 @@
                 <p class="hero-in" style="color:rgba(255,255,255,.8);letter-spacing:.25em;margin-top:.5rem;">
                     {{ $date->format('d') }} · {{ mb_strtoupper($date->translatedFormat('F')) }} · {{ $date->format('Y') }}
                 </p>
-            </div>
-        </section>
-
-        {{-- Video de introducción --}}
-        <section id="video" class="sec" style="background:var(--green);">
-            <p class="section-label mb-3 js-hidden" data-anim style="color:rgba(255,255,255,.7);">Nuestra historia</p>
-            <div class="max-w-3xl mx-auto js-hidden" data-anim>
-                <video id="intro-video" controls playsinline preload="none" poster="{{ asset('img/video-poster.jpg') }}"
-                    style="width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;">
-                    <source src="{{ asset('video-intro-web.mp4') }}" type="video/mp4">
-                </video>
             </div>
         </section>
 
@@ -313,12 +313,14 @@
             let resumeMusic = false;
             vid.addEventListener('play', () => { resumeMusic = !audio.paused; audio.pause(); });
             vid.addEventListener('pause', () => { if (resumeMusic) audio.play().catch(() => {}); });
+            vid.addEventListener('ended', () => audio.play().catch(() => {}));
 
             let opened = false;
             overlay.addEventListener('click', function () {
                 if (opened) return; opened = true;
                 window.haptics?.trigger('light');
-                audio.play().catch(() => {});
+                // The intro video plays first; the music starts when it ends.
+                vid.play().catch(() => audio.play().catch(() => {}));
                 mute.style.opacity = '1'; mute.style.pointerEvents = 'auto';
                 gsap.to(overlay, { yPercent: -110, duration: 1.6, ease: 'power2.inOut',
                     onComplete: () => overlay.remove() });
