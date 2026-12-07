@@ -57,10 +57,10 @@
                 <div class="absolute bottom-2 left-2 w-4 h-4" style="border-bottom: 1px solid var(--bronze-light); border-left: 1px solid var(--bronze-light);"></div>
                 <div class="absolute bottom-2 right-2 w-4 h-4" style="border-bottom: 1px solid var(--bronze-light); border-right: 1px solid var(--bronze-light);"></div>
 
-                <p class="font-display text-2xl sm:text-3xl" style="color: var(--charcoal); font-weight: 400;">Hanni & Alfonso</p>
+                <p class="font-display text-2xl sm:text-3xl" style="color: var(--charcoal); font-weight: 400;">Diego & Dana</p>
                 <div class="flex items-center justify-center gap-3 mt-3">
                     <div style="width: 24px; height: 0.5px; background: var(--parchment);"></div>
-                    <p class="font-body text-[10px] tracking-[0.35em] uppercase" style="color: var(--bronze);">24 Octubre 2025</p>
+                    <p class="font-body text-[10px] tracking-[0.35em] uppercase" style="color: var(--bronze);">6 Marzo 2027</p>
                     <div style="width: 24px; height: 0.5px; background: var(--parchment);"></div>
                 </div>
             </div>

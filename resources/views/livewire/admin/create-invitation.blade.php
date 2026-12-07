@@ -42,6 +42,16 @@
             </div>
 
             <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">¿Asiste a la boda civil?</label>
+                <select wire:model="civil_ceremony"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                    <option value="0">No (solo cocktail y recepción)</option>
+                    <option value="1">Sí (boda civil + recepción)</option>
+                </select>
+                @error('civil_ceremony') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje Personal (Opcional)</label>
                 <textarea wire:model="personal_message" rows="3"
                     class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition resize-none"

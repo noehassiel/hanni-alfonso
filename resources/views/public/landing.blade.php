@@ -9,51 +9,37 @@
         <div class="invitation-card relative w-full md:max-w-[460px] lg:max-w-[500px] md:rounded-sm overflow-hidden"
             style="height: 100dvh; max-height: 100dvh;">
 
-            {{-- Illustration fills the card --}}
-            <picture>
-                <source media="(min-width: 768px)" srcset="/img/couple-illustration-floral-arch-wide.png">
-                <img src="/img/couple-illustration-floral-arch-tall.png" alt="Hanni y Alfonso — Ilustración acuarela"
-                    class="absolute inset-0 w-full h-full object-cover object-bottom anim-fade-in"
-                    style="animation-duration: 1.4s;">
-            </picture>
+            {{-- Cover photo fills the card --}}
+            <img src="{{ asset('img/hero.jpg') }}" alt="Diego y Dana"
+                class="absolute inset-0 w-full h-full object-cover object-center anim-fade-in"
+                style="animation-duration: 1.4s;">
 
-            {{-- Light veil behind text — desktop only --}}
-            <div class="hidden md:block absolute inset-0 z-[5] pointer-events-none"
-                style="background: linear-gradient(to bottom, rgba(245,240,232,0.75) 0%, rgba(245,240,232,0.55) 35%, rgba(245,240,232,0.25) 55%, transparent 70%);">
+            {{-- Veil for text legibility --}}
+            <div class="absolute inset-0 z-[5] pointer-events-none"
+                style="background: linear-gradient(to bottom, rgba(20,22,12,0.55) 0%, rgba(20,22,12,0.25) 40%, transparent 65%);">
             </div>
 
-            {{-- Text overlay — positioned on the sky portion --}}
             <div class="relative z-10 text-center flex flex-col items-center pt-[5.5vh] md:pt-10 lg:pt-12 px-8">
-
-                {{-- Thin rule --}}
                 <div class="mx-auto mt-3 mb-4 sm:mt-4 sm:mb-5 anim-line delay-2"
-                    style="width: 28px; height: 1px; background: var(--olive-light); opacity: 0.35;"></div>
+                    style="width: 28px; height: 1px; background: #fff; opacity: 0.6;"></div>
 
-                {{-- Names in script --}}
                 <div class="anim-fade-up delay-2">
-                    <h1 class="font-script landing-script text-[3.2rem] sm:text-[4.2rem] md:text-[4.8rem] leading-[0.85]"
-                        style="color: var(--olive);">
-                        Hanni
-                    </h1>
+                    <h1 class="font-script text-[3.2rem] sm:text-[4.2rem] md:text-[4.8rem] leading-[0.85]"
+                        style="color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.35);">Diego</h1>
                 </div>
 
                 <p class="font-accent text-lg sm:text-xl italic anim-fade-up delay-3"
-                    style="color: var(--olive-light); font-weight: 300; margin: 0 0 0.1em;">
-                    y
-                </p>
+                    style="color: rgba(255,255,255,0.85); font-weight: 300; margin: 0 0 0.1em;">y</p>
 
                 <div class="anim-fade-up delay-3">
-                    <h1 class="font-script landing-script text-[3.2rem] sm:text-[4.2rem] md:text-[4.8rem] leading-[0.85]"
-                        style="color: var(--olive);">
-                        Alfonso
-                    </h1>
+                    <h1 class="font-script text-[3.2rem] sm:text-[4.2rem] md:text-[4.8rem] leading-[0.85]"
+                        style="color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.35);">Dana</h1>
                 </div>
 
-                {{-- Date --}}
                 <div class="mt-4 sm:mt-5 anim-fade-up delay-5">
-                    <p class="font-script landing-script text-[2.2rem] sm:text-[2.8rem] md:text-[3.2rem]"
-                        style="color: var(--olive); line-height: 1;">
-                        24.10.25
+                    <p class="font-script text-[2.2rem] sm:text-[2.8rem] md:text-[3.2rem]"
+                        style="color: #fff; line-height: 1; text-shadow: 0 2px 18px rgba(0,0,0,0.35);">
+                        {{ \Carbon\Carbon::parse(config('wedding.date'))->format('d.m.y') }}
                     </p>
                 </div>
             </div>

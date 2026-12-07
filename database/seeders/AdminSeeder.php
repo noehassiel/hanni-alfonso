@@ -13,7 +13,7 @@ class AdminSeeder extends Seeder
         User::forceCreate([
             'name' => 'Admin',
             'email' => 'admin@wedding.com',
-            'password' => Hash::make('hanni2000'),
+            'password' => Hash::make('password'),
             'is_admin' => true,
         ]);
     }

@@ -21,7 +21,7 @@ class OtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Tu código de verificación — Hanni & Alfonso',
+            subject: 'Tu código de verificación — Diego & Dana',
         );
     }
 

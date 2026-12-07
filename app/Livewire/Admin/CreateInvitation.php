@@ -20,6 +20,8 @@ class CreateInvitation extends Component
 
     public $personal_message = '';
 
+    public $civil_ceremony = '0';
+
     public $guests = [];
 
     public $send_immediately = false;
@@ -59,6 +61,7 @@ class CreateInvitation extends Component
             'phone' => 'nullable|string|max:20',
             'max_guests' => 'required|integer|min:1|max:20',
             'personal_message' => 'nullable|string',
+            'civil_ceremony' => 'required|boolean',
             'guests' => 'required|array',
             'guests.*.name' => 'nullable|string|max:255',
         ]);
@@ -69,6 +72,7 @@ class CreateInvitation extends Component
             'phone' => $this->phone,
             'max_guests' => $this->max_guests,
             'personal_message' => $this->personal_message,
+            'civil_ceremony' => (bool) $this->civil_ceremony,
             'access_code' => strtoupper(Str::random(8)),
             'magic_link_token' => Str::random(64),
         ]);

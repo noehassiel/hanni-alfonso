@@ -24,6 +24,7 @@ class Invitation extends Model
         'phone',
         'max_guests',
         'personal_message',
+        'civil_ceremony',
         'status',
         'confirmed_at',
         'invitation_sent_at',
@@ -36,6 +37,7 @@ class Invitation extends Model
     protected function casts(): array
     {
         return [
+            'civil_ceremony' => 'boolean',
             'confirmed_at' => 'datetime',
             'invitation_sent_at' => 'datetime',
             'first_reminder_sent_at' => 'datetime',

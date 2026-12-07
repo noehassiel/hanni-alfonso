@@ -49,18 +49,17 @@ class InvitationDetail extends Component
 
     public function getWhatsappMessage(): string
     {
-        $name = $this->invitation->group_name;
         $link = $this->invitation->magic_link;
-        $guests = $this->invitation->max_guests;
 
-        return "Hola *{$name}*! 💐\n\n"
-            ."Con mucho cariño te invitamos a celebrar nuestra boda 💒\n\n"
-            ."📅 *24 de Octubre, 2025*\n"
-            ."👥 Lugares reservados: *{$guests}*\n\n"
-            ."Confirma tu asistencia aquí 👇\n"
+        return "¡Hola! 🤍\n\n"
+            ."Con mucha emoción te compartimos la invitación a la boda de Diego & Elizabeth. ✨\n\n"
+            ."En el enlace al final de este mensaje encontrarás todos los detalles que los novios han preparado para este día tan especial.\n\n"
+            ."Tu confirmación de asistencia es indispensable para ayudarnos a cuidar cada detalle de la celebración. Nos encantaría contar con tu presencia, pero sabemos que en ocasiones los compromisos o las circunstancias pueden impedirlo. Si no te es posible acompañarnos, lo comprendemos con mucho cariño y agradecemos que nos lo hagas saber con anticipación.\n\n"
+            ."Te recordamos también que los pases son personales y no transferibles. Agradecemos mucho tu comprensión y apoyo. 🤍\n\n"
+            ."Diego & Elizabeth están muy felices de compartir este momento contigo y esperan poder contar con tu presencia.\n\n"
             ."{$link}\n\n"
-            ."Con amor,\n"
-            .'*Hanni & Alfonso* 🤍';
+            ."Con cariño,\n"
+            .'Coordinación de eventos | Boda Diego & Elizabeth';
     }
 
     public function render()

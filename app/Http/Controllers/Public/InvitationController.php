@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Invitation;
-use Illuminate\Http\Request;
 
 class InvitationController extends Controller
 {
@@ -20,7 +19,7 @@ class InvitationController extends Controller
             ->firstOrFail();
 
         // If the invitation has no email yet and this session hasn't verified OTP, gate them.
-        if (! $invitation->email && ! session()->get('otp_verified_' . $invitation->id)) {
+        if (! $invitation->email && ! session()->get('otp_verified_'.$invitation->id)) {
             return redirect()->route('invitation.verify', $token);
         }
 
@@ -34,7 +33,7 @@ class InvitationController extends Controller
         $invitation = Invitation::where('magic_link_token', $token)->firstOrFail();
 
         // Already has email or session verified — go straight to invitation.
-        if ($invitation->email || session()->get('otp_verified_' . $invitation->id)) {
+        if ($invitation->email || session()->get('otp_verified_'.$invitation->id)) {
             return redirect()->route('invitation.show', $token);
         }
 
@@ -45,28 +44,34 @@ class InvitationController extends Controller
     {
         Invitation::where('magic_link_token', $token)->firstOrFail();
 
+        $date = config('wedding.date');
+        $day = str_replace('-', '', $date);
+        $start = $day.'T'.str_replace(':', '', config('wedding.start_time')).'00';
+        $end = $day.'T'.str_replace(':', '', config('wedding.end_time')).'00';
+        $venue = config('wedding.venue').', '.config('wedding.venue_address');
+        $maps = config('wedding.maps_url');
+
         $ics = implode("\r\n", [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Hanni & Alfonso//Wedding//ES',
+            'PRODID:-//Diego & Dana//Wedding//ES',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
-            'UID:wedding-hanni-alfonso-20261024@hanni-alfonso',
-            'DTSTART;TZID=America/Mexico_City:20261024T163000',
-            'DTEND;TZID=America/Mexico_City:20261024T220000',
-            'SUMMARY:Boda Hannia & Alfonso',
-            'LOCATION:Carr. Querétaro-Tequisquiapan 707\, Purísima de Cubos\, 76295 Querétaro\, Qro.',
-            'DESCRIPTION:¡Los esperamos en nuestra boda!\nMapa: https://maps.app.goo.gl/x1WDacDi6BWHyx9H6',
-            'URL:https://maps.app.goo.gl/x1WDacDi6BWHyx9H6',
+            "UID:wedding-diego-dana-{$day}@diego-dana",
+            "DTSTART;TZID=America/Mexico_City:{$start}",
+            "DTEND;TZID=America/Mexico_City:{$end}",
+            'SUMMARY:Boda '.config('wedding.names'),
+            'LOCATION:'.str_replace(',', '\\,', $venue),
+            'DESCRIPTION:¡Los esperamos en nuestra boda!\\nMapa: '.$maps,
             'END:VEVENT',
             'END:VCALENDAR',
             '',
         ]);
 
         return response($ics, 200, [
-            'Content-Type'        => 'text/calendar; charset=utf-8',
-            'Content-Disposition' => 'attachment; filename="boda-hanni-alfonso.ics"',
+            'Content-Type' => 'text/calendar; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="boda-diego-dana.ics"',
         ]);
     }
 }

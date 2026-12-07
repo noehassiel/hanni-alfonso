@@ -52,6 +52,10 @@
                         <dd class="text-gray-900 mt-0.5">{{ $invitation->max_guests }}</dd>
                     </div>
                     <div>
+                        <dt class="font-medium text-gray-500">Boda civil</dt>
+                        <dd class="text-gray-900 mt-0.5">{{ $invitation->civil_ceremony ? 'Sí' : 'No' }}</dd>
+                    </div>
+                    <div>
                         <dt class="font-medium text-gray-500">Accesos</dt>
                         <dd class="text-gray-900 mt-0.5">{{ $invitation->access_count }} veces</dd>
                     </div>

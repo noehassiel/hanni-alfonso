@@ -4,22 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Hanni & Alfonso — 24 Octubre 2025' }}</title>
+    <title>{{ $title ?? 'Diego & Dana — 6 Marzo 2027' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
-            --ivory: #f5f0e8;
-            --cream: #ece5d8;
-            --parchment: #e3dace;
-            --olive: #4a5043;
-            --olive-light: #6b7262;
-            --sage: #8a9a7b;
-            --bronze: #957b5a;
-            --bronze-light: #b8a082;
-            --bronze-glow: #c9a96e;
+            --ivory: #faf5ef;
+            --cream: #f3ece0;
+            --parchment: #e6dccb;
+            --olive: #464a2f;
+            --olive-light: #6b704f;
+            --sage: #8a9a6b;
+            --bronze: #8c7a52;
+            --bronze-light: #b8a57d;
+            --bronze-glow: #c9b27a;
             --blush: #d4bfb0;
             --charcoal: #2c2a26;
             --charcoal-soft: #3d3a34;

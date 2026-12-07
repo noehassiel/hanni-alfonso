@@ -15,9 +15,9 @@
                     <tr>
                         <td
                             style="background: linear-gradient(135deg, #fef3e2, #fdf2f8); padding: 30px; text-align: center;">
-                            <h1 style="color: #292524; font-size: 32px; font-weight: 300; margin: 0;">Alfonso & Hannia
+                            <h1 style="color: #292524; font-size: 32px; font-weight: 300; margin: 0;">Diego & Dana
                             </h1>
-                            <p style="color: #b45309; font-size: 14px; margin: 8px 0 0 0;">24 de Octubre, 2026</p>
+                            <p style="color: #b45309; font-size: 14px; margin: 8px 0 0 0;">6 de Marzo, 2027</p>
                         </td>
                     </tr>
                     <tr>
@@ -33,8 +33,8 @@
                                 </p>
                             @else
                                 <p style="color: #57534e; font-size: 15px; line-height: 1.6; margin: 0 0 16px 0;">
-                                    Ya falta muy poco para el gran dia! Te recordamos que nuestra boda sera el 24 de
-                                    octubre de 2026. Si necesitas hacer algun cambio en tu confirmacion, aun estas a
+                                    Ya falta muy poco para el gran dia! Te recordamos que nuestra boda sera el 6 de
+                                    marzo de 2027. Si necesitas hacer algun cambio en tu confirmacion, aun estas a
                                     tiempo.
                                 </p>
                             @endif
@@ -52,7 +52,7 @@
                     </tr>
                     <tr>
                         <td style="padding: 20px 30px; text-align: center; border-top: 1px solid #e8e4df;">
-                            <p style="color: #a8a29e; font-size: 12px; margin: 0;">Con carino, Alfonso & Hannia</p>
+                            <p style="color: #a8a29e; font-size: 12px; margin: 0;">Con carino, Diego & Dana</p>
                         </td>
                     </tr>
                 </table>

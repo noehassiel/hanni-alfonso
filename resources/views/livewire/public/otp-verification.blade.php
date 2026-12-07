@@ -14,7 +14,7 @@
                 Verificación
             </p>
             <h1 class="font-display text-3xl sm:text-4xl" style="color: var(--charcoal); font-weight: 400;">
-                Hanni <span class="font-accent italic text-2xl sm:text-3xl" style="color: var(--bronze-glow);">&</span> Alfonso
+                Diego <span class="font-accent italic text-2xl sm:text-3xl" style="color: var(--bronze-glow);">&</span> Dana
             </h1>
             <div class="mx-auto mt-4" style="width: 40px; height: 1px; background: var(--bronze-light);"></div>
         </div>
