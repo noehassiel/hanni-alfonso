@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { echo "==> $* ($(date +%T))"; }
+export DEBIAN_FRONTEND=noninteractive
+
+pkgs=(php8.4-cli php8.4-mbstring php8.4-xml php8.4-curl php8.4-zip php8.4-sqlite3 php8.4-pgsql php8.4-intl php8.4-bcmath php8.4-gd unzip)
+missing=()
+for p in "${pkgs[@]}"; do
+  dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p")
+done
+if [ "${#missing[@]}" -gt 0 ]; then
+  step "apt install ${missing[*]}"
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq --no-install-recommends "${missing[@]}"
+fi
+
+if ! command -v composer >/dev/null 2>&1; then
+  step "install composer"
+  curl -fsSL --compressed https://getcomposer.org/download/latest-stable/composer.phar -o /tmp/composer.phar
+  sudo install -m 0755 /tmp/composer.phar /usr/local/bin/composer
+  rm -f /tmp/composer.phar
+fi
+
+step "composer install"
+composer install --no-interaction --prefer-dist --no-progress
+
+[ -f .env ] || cp -- .env.example .env
+grep -q '^APP_KEY=.\+' .env || php artisan key:generate --no-interaction
+
+step "npm ci"
+npm ci --no-audit --no-fund
+
+step "npm run build"
+npm run build
+
+step "done"
