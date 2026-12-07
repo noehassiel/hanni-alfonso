@@ -44,5 +44,5 @@ return [
         'https://share.google/jGw1fzFqQnSQs3uRb',
     ],
 
-    'admin_emails' => ['hannia.actionschool@gmail.com', 'denisse-bandala@hotmail.com', 'azamar.neria@gmail.com'],
+    'admin_emails' => ['danaeli_2000@hotmail.com', 'diegolum25@gmail.com'],
 ];
