@@ -2,8 +2,8 @@
 
 return [
     'groom' => 'Diego',
-    'bride' => 'Dana',
-    'names' => 'Diego & Dana',
+    'bride' => 'Elizabeth',
+    'names' => 'Diego & Elizabeth',
 
     // TODO: confirm the real date and times with the couple.
     'date' => '2027-03-06',

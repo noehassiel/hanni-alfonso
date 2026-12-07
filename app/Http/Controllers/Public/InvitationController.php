@@ -54,11 +54,11 @@ class InvitationController extends Controller
         $ics = implode("\r\n", [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Diego & Dana//Wedding//ES',
+            'PRODID:-//Diego & Elizabeth//Wedding//ES',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
-            "UID:wedding-diego-dana-{$day}@diego-dana",
+            "UID:wedding-diego-elizabeth-{$day}@diego-elizabeth",
             "DTSTART;TZID=America/Mexico_City:{$start}",
             "DTEND;TZID=America/Mexico_City:{$end}",
             'SUMMARY:Boda '.config('wedding.names'),
@@ -71,7 +71,7 @@ class InvitationController extends Controller
 
         return response($ics, 200, [
             'Content-Type' => 'text/calendar; charset=utf-8',
-            'Content-Disposition' => 'attachment; filename="boda-diego-dana.ics"',
+            'Content-Disposition' => 'attachment; filename="boda-diego-elizabeth.ics"',
         ]);
     }
 }

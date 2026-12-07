@@ -14,7 +14,7 @@
                 Verificación
             </p>
             <h1 class="font-display text-3xl sm:text-4xl" style="color: var(--charcoal); font-weight: 400;">
-                Diego <span class="font-accent italic text-2xl sm:text-3xl" style="color: var(--bronze-glow);">&</span> Dana
+                Diego <span class="font-accent italic text-2xl sm:text-3xl" style="color: var(--bronze-glow);">&</span> Elizabeth
             </h1>
             <div class="mx-auto mt-4" style="width: 40px; height: 1px; background: var(--bronze-light);"></div>
         </div>

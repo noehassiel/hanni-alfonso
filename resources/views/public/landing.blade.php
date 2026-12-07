@@ -10,7 +10,7 @@
             style="height: 100dvh; max-height: 100dvh;">
 
             {{-- Cover photo fills the card --}}
-            <img src="{{ asset('img/hero.jpg') }}" alt="Diego y Dana"
+            <img src="{{ asset('img/hero.jpg') }}" alt="Diego y Elizabeth"
                 class="absolute inset-0 w-full h-full object-cover object-center anim-fade-in"
                 style="animation-duration: 1.4s;">
 
@@ -33,7 +33,7 @@
 
                 <div class="anim-fade-up delay-3">
                     <h1 class="font-script text-[3.2rem] sm:text-[4.2rem] md:text-[4.8rem] leading-[0.85]"
-                        style="color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.35);">Dana</h1>
+                        style="color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.35);">Elizabeth</h1>
                 </div>
 
                 <div class="mt-4 sm:mt-5 anim-fade-up delay-5">

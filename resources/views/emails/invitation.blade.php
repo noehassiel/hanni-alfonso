@@ -20,7 +20,7 @@
                                 style="color: #92400e; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 16px 0;">
                                 Estas cordialmente invitado</p>
                             <h1 style="color: #292524; font-size: 42px; font-weight: 300; margin: 0; line-height: 1.2;">
-                                Diego & Dana</h1>
+                                Diego & Elizabeth</h1>
                             <p style="color: #b45309; font-size: 18px; margin: 16px 0 0 0;">6 de Marzo, 2027</p>
                         </td>
                     </tr>

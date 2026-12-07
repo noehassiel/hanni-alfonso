@@ -74,10 +74,10 @@
         {{-- Foto y nombre --}}
         <section id="hero">
             <canvas id="leaves-canvas"></canvas>
-            <img src="{{ asset('img/hero.jpg') }}" class="hero-bg" alt="Diego y Dana">
+            <img src="{{ asset('img/hero.jpg') }}" class="hero-bg" alt="Diego y Elizabeth">
             <div class="hero-grad"></div>
             <div class="relative w-full text-center px-6 pb-14" style="z-index:3;">
-                <h1 class="hero-names hero-in">Diego <span style="color:var(--bronze-glow);">&</span> Dana</h1>
+                <h1 class="hero-names hero-in">Diego <span style="color:var(--bronze-glow);">&</span> Elizabeth</h1>
                 <p class="hero-in" style="color:rgba(255,255,255,.8);letter-spacing:.25em;margin-top:.5rem;">
                     {{ $date->format('d') }} · {{ mb_strtoupper($date->translatedFormat('F')) }} · {{ $date->format('Y') }}
                 </p>
@@ -214,7 +214,7 @@
             <div class="swiper memories-swiper">
                 <div class="swiper-wrapper">
                     @foreach ($memories as $n)
-                        <div class="swiper-slide"><img src="{{ asset("img/recuerdo-$n.jpg") }}" alt="Diego y Dana" loading="lazy"></div>
+                        <div class="swiper-slide"><img src="{{ asset("img/recuerdo-$n.jpg") }}" alt="Diego y Elizabeth" loading="lazy"></div>
                     @endforeach
                 </div>
                 <div class="swiper-pagination"></div>

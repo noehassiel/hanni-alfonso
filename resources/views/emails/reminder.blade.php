@@ -15,7 +15,7 @@
                     <tr>
                         <td
                             style="background: linear-gradient(135deg, #fef3e2, #fdf2f8); padding: 30px; text-align: center;">
-                            <h1 style="color: #292524; font-size: 32px; font-weight: 300; margin: 0;">Diego & Dana
+                            <h1 style="color: #292524; font-size: 32px; font-weight: 300; margin: 0;">Diego & Elizabeth
                             </h1>
                             <p style="color: #b45309; font-size: 14px; margin: 8px 0 0 0;">6 de Marzo, 2027</p>
                         </td>
@@ -52,7 +52,7 @@
                     </tr>
                     <tr>
                         <td style="padding: 20px 30px; text-align: center; border-top: 1px solid #e8e4df;">
-                            <p style="color: #a8a29e; font-size: 12px; margin: 0;">Con carino, Diego & Dana</p>
+                            <p style="color: #a8a29e; font-size: 12px; margin: 0;">Con carino, Diego & Elizabeth</p>
                         </td>
                     </tr>
                 </table>
