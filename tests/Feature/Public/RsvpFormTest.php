@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
+use Resend\Laravel\Facades\Resend;
 use Tests\TestCase;
 
 class RsvpFormTest extends TestCase
@@ -179,6 +180,7 @@ class RsvpFormTest extends TestCase
 
     public function test_rate_limiting_blocks_after_five_attempts(): void
     {
+        Resend::shouldReceive('emails->send')->andReturnNull();
         $invitation = $this->makeInvitation(1);
 
         $test = Livewire::test(RsvpForm::class, ['invitation' => $invitation]);
