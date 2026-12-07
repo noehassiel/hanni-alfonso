@@ -75,7 +75,7 @@
         <section id="video" class="sec" style="background:var(--green);min-height:100dvh;display:flex;flex-direction:column;justify-content:center;">
             <p class="section-label mb-3 js-hidden" data-anim style="color:rgba(255,255,255,.7);">Nuestra historia</p>
             <div class="max-w-3xl mx-auto js-hidden" data-anim>
-                <video id="intro-video" controls playsinline preload="auto" poster="{{ asset('img/video-poster.jpg') }}"
+                <video id="intro-video" controls muted playsinline preload="auto" poster="{{ asset('img/video-poster.jpg') }}"
                     style="width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;">
                     <source src="{{ asset('video-intro-web.mp4') }}" type="video/mp4">
                 </video>
@@ -308,19 +308,14 @@
                 mute.textContent = audio.muted ? '✕' : '♪';
             });
 
-            // Pause the background music while the intro video plays
             const vid = document.getElementById('intro-video');
-            let resumeMusic = false;
-            vid.addEventListener('play', () => { resumeMusic = !audio.paused; audio.pause(); });
-            vid.addEventListener('pause', () => { if (resumeMusic) audio.play().catch(() => {}); });
-            vid.addEventListener('ended', () => audio.play().catch(() => {}));
 
             let opened = false;
             overlay.addEventListener('click', function () {
                 if (opened) return; opened = true;
                 window.haptics?.trigger('light');
-                // The intro video plays first; the music starts when it ends.
-                vid.play().catch(() => audio.play().catch(() => {}));
+                audio.play().catch(() => {});
+                vid.play().catch(() => {});
                 mute.style.opacity = '1'; mute.style.pointerEvents = 'auto';
                 gsap.to(overlay, { yPercent: -110, duration: 1.6, ease: 'power2.inOut',
                     onComplete: () => overlay.remove() });
