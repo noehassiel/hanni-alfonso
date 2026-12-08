@@ -13,9 +13,6 @@
             'location' => config('wedding.venue').', '.config('wedding.venue_address'),
             'details' => "¡Los esperamos en nuestra boda!\nMapa: ".config('wedding.maps_url'),
         ]);
-        $itinerary = collect(config('wedding.itinerary'))
-            ->filter(fn ($i) => ! $i['civil'] || $invitation->civil_ceremony)
-            ->values();
         $memories = range(1, 8);
         $monthStart = $date->copy()->startOfMonth();
         $leadingBlanks = $monthStart->dayOfWeek;
@@ -110,6 +107,8 @@
 
         {{-- Introducción, padres --}}
         <section class="sec" style="background:var(--ivory);">
+            <img src="{{ asset('img/vid-corner.webp') }}" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;width:150px;opacity:.9;pointer-events:none;">
+            <img src="{{ asset('img/vid-corner.webp') }}" alt="" aria-hidden="true" style="position:absolute;bottom:0;right:0;width:150px;opacity:.9;pointer-events:none;transform:rotate(180deg);">
             <div class="max-w-lg mx-auto">
                 <p class="section-label mb-4 js-hidden" data-anim>Con la bendición de nuestros padres</p>
                 <p class="section-label mt-2 mb-1 js-hidden" data-anim>Padres del novio</p>
@@ -120,7 +119,7 @@
                 @foreach (config('wedding.parents_bride') as $parent)
                     <p class="font-accent italic js-hidden" data-anim style="color:var(--olive);">{{ $parent }}</p>
                 @endforeach
-                <span class="section-rule my-8 js-hidden" data-anim></span>
+                <img src="{{ asset('img/vid-divider.webp') }}" alt="" aria-hidden="true" class="mx-auto my-6 js-hidden" data-anim style="width:min(70%,320px);">
                 <h2 class="js-hidden" data-anim style="font-family:'Pinyon Script',cursive;font-size:3.5rem;">¡Nos casamos!</h2>
                 @if ($invitation->personal_message)
                     <p class="font-accent italic js-hidden" data-anim style="color:var(--olive);">{{ $invitation->personal_message }}</p>
@@ -130,6 +129,8 @@
 
         {{-- Versículo --}}
         <section class="sec" style="background:var(--cream);">
+            <img src="{{ asset('img/vid-vertical.webp') }}" alt="" aria-hidden="true" style="position:absolute;top:50%;left:.5rem;height:80%;transform:translateY(-50%);opacity:.85;pointer-events:none;">
+            <img src="{{ asset('img/vid-vertical.webp') }}" alt="" aria-hidden="true" style="position:absolute;top:50%;right:.5rem;height:80%;transform:translateY(-50%) scaleX(-1);opacity:.85;pointer-events:none;">
             <p class="font-accent italic text-xl max-w-md mx-auto js-hidden" data-anim style="color:var(--green);">“{{ config('wedding.verse') }}”</p>
             <p class="section-label mt-4 js-hidden" data-anim>{{ config('wedding.verse_ref') }}</p>
         </section>
@@ -177,14 +178,13 @@
         {{-- Itinerario --}}
         <section id="itinerario" class="sec" style="background:var(--ivory);">
             <p class="section-label mb-3 js-hidden" data-anim>El gran día</p>
-            <h2 class="js-hidden" data-anim>Itinerario</h2>
-            <span class="section-rule mb-8 js-hidden" data-anim></span>
-            @foreach ($itinerary as $item)
-                <div class="it-row js-hidden" data-anim>
-                    <span class="it-time">{{ $item['time'] }}</span>
-                    <span class="it-label">{{ $item['label'] }}</span>
-                </div>
-            @endforeach
+            @if ($invitation->civil_ceremony)
+                <img src="{{ asset('img/cronograma-civil.webp') }}" loading="lazy" class="mx-auto js-hidden" data-anim style="max-width:420px;width:100%;"
+                    alt="Cronograma: 3:00 ceremonia religiosa, 4:00 boda civil, 5:00 recepción, 6:00 cena, 7:00 fiesta, 11:00 despedida">
+            @else
+                <img src="{{ asset('img/cronograma-cocktail.webp') }}" loading="lazy" class="mx-auto js-hidden" data-anim style="max-width:420px;width:100%;"
+                    alt="Cronograma: 3:00 ceremonia religiosa, 4:00 cocktail, 5:00 recepción, 6:00 cena, 7:00 fiesta, 11:00 despedida">
+            @endif
         </section>
 
         {{-- Vestimenta --}}
@@ -192,12 +192,13 @@
             <p class="section-label mb-3 js-hidden" data-anim>Código de vestimenta</p>
             <h2 class="js-hidden" data-anim>Formal</h2>
             <p class="font-accent italic mb-6 js-hidden" data-anim style="color:var(--olive);">Mujeres vestido largo · Hombres traje</p>
-            <img src="{{ asset('img/paleta-colores.jpg') }}" alt="Paleta de colores" loading="lazy" class="mx-auto js-hidden" data-anim style="max-width:480px;width:100%;">
+            <img src="{{ asset('img/paleta.webp') }}" alt="Paleta de colores: tonos sugeridos y colores reservados" loading="lazy" class="mx-auto js-hidden" data-anim style="max-width:460px;width:100%;">
         </section>
 
         {{-- Mesa de regalos --}}
         <section id="regalos" class="sec" style="background:var(--ivory);">
             <p class="section-label mb-3 js-hidden" data-anim>Mesa de regalos</p>
+            <img src="{{ asset('img/vid-divider.webp') }}" alt="" aria-hidden="true" class="mx-auto mb-4 js-hidden" data-anim style="width:min(60%,260px);">
             <h2 class="js-hidden" data-anim>Tu presencia es nuestro mejor regalo</h2>
             <p class="font-accent italic mb-8 js-hidden" data-anim style="color:var(--olive);">Si deseas tener un detalle con nosotros:</p>
             @foreach (config('wedding.gifts') as $gift)
@@ -221,6 +222,7 @@
         {{-- Hospedaje --}}
         <section id="hoteles" class="sec" style="background:var(--cream);">
             <p class="section-label mb-3 js-hidden" data-anim>Para tu comodidad</p>
+            <img src="{{ asset('img/vid-divider.webp') }}" alt="" aria-hidden="true" class="mx-auto mb-4 js-hidden" data-anim style="width:min(60%,260px);">
             <h2 class="js-hidden" data-anim>Hospedaje recomendado</h2>
             <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto mt-6">
                 @foreach (config('wedding.hotels') as $i => $url)
@@ -243,6 +245,7 @@
         {{-- Recuerdos --}}
         <section id="fotos" class="sec" style="background:var(--cream);">
             <p class="section-label mb-3 js-hidden" data-anim>Momentos juntos</p>
+            <img src="{{ asset('img/vid-divider.webp') }}" alt="" aria-hidden="true" class="mx-auto mb-4 js-hidden" data-anim style="width:min(60%,260px);">
             <h2 class="js-hidden" data-anim>Nuestros recuerdos</h2>
             <div class="swiper memories-swiper">
                 <div class="swiper-wrapper">

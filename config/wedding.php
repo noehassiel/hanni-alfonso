@@ -23,14 +23,6 @@ return [
     'parents_groom' => ['María de la Cruz Macías Alferes', 'José Manuel Luciano Carlos'],
     'parents_bride' => ['Alejandro Álvarez Santos', 'Leonorilda Zenteno'],
 
-    // TODO: Dana must send the final itinerary. Items flagged `civil` only show to guests invited to the civil ceremony.
-    'itinerary' => [
-        ['time' => '1:00 PM', 'label' => 'Boda civil', 'icon' => 'civil', 'civil' => true],
-        ['time' => '4:00 PM', 'label' => 'Cocktail', 'icon' => 'cocktail', 'civil' => false],
-        ['time' => '5:30 PM', 'label' => 'Cena', 'icon' => 'dinner', 'civil' => false],
-        ['time' => '7:30 PM', 'label' => 'Baile', 'icon' => 'dance', 'civil' => false],
-    ],
-
     'gifts' => [
         ['name' => 'Liverpool', 'note' => 'Evento N.º 60079901', 'url' => 'https://mesaderegalos.liverpool.com.mx/milistaderegalos/60079901'],
         ['name' => 'Amazon', 'note' => 'Mesa de regalos', 'url' => 'https://www.amazon.com.mx/wedding/share/BodaDyE'],

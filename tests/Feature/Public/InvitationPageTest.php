@@ -31,17 +31,17 @@ class InvitationPageTest extends TestCase
     {
         $this->get(route('invitation.show', $this->makeInvitation(true)->magic_link_token))
             ->assertOk()
-            ->assertSee('Boda civil')
+            ->assertSee('cronograma-civil.webp')
             ->assertSee('Diego')
             ->assertSee('Leonorilda Zenteno')
             ->assertDontSee('Hannia');
     }
 
-    public function test_non_civil_guest_only_sees_cocktail(): void
+    public function test_non_civil_guest_sees_cocktail_schedule(): void
     {
         $this->get(route('invitation.show', $this->makeInvitation(false)->magic_link_token))
             ->assertOk()
-            ->assertDontSee('Boda civil')
-            ->assertSee('Cocktail');
+            ->assertDontSee('cronograma-civil.webp')
+            ->assertSee('cronograma-cocktail.webp');
     }
 }
