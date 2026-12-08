@@ -36,7 +36,7 @@ class RsvpForm extends Component
 
     public function submit(): void
     {
-        if (Invitation::rsvpIsClosed()) {
+        if ($this->invitation->rsvpIsClosed()) {
             $this->addError('closed', 'El periodo de confirmación ha terminado.');
 
             return;

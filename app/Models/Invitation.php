@@ -46,7 +46,13 @@ class Invitation extends Model
         ];
     }
 
-    public static function rsvpIsClosed(): bool
+    /** Guests who already responded may keep editing after the deadline; new responses are blocked. */
+    public function rsvpIsClosed(): bool
+    {
+        return $this->status === 'pending' && static::rsvpDeadlinePassed();
+    }
+
+    public static function rsvpDeadlinePassed(): bool
     {
         return now('America/Mexico_City')->startOfDay()->gt(
             Carbon::parse(config('wedding.rsvp_deadline'), 'America/Mexico_City')->startOfDay()

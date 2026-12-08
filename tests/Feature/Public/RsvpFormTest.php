@@ -219,4 +219,21 @@ class RsvpFormTest extends TestCase
             ->call('submit')
             ->assertHasNoErrors(['closed']);
     }
+
+    public function test_already_confirmed_guest_can_edit_after_deadline(): void
+    {
+        config(['wedding.rsvp_deadline' => '2027-01-06']);
+        $this->travelTo(Carbon::parse('2027-01-07 10:00', 'America/Mexico_City'));
+        Queue::fake();
+        $invitation = $this->makeInvitation(1);
+        $invitation->update(['status' => 'confirmed']);
+
+        Livewire::test(RsvpForm::class, ['invitation' => $invitation->fresh('guests')])
+            ->assertDontSee('Las confirmaciones están cerradas')
+            ->set('attending', 0)
+            ->call('submit')
+            ->assertHasNoErrors(['closed']);
+
+        $this->assertDatabaseHas('invitations', ['id' => $invitation->id, 'status' => 'declined']);
+    }
 }

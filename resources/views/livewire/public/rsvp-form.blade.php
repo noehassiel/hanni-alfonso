@@ -1,6 +1,6 @@
 <div class="max-w-xl mx-auto px-6 pb-20 anim-fade-up delay-4">
 
-    @if (\App\Models\Invitation::rsvpIsClosed())
+    @if ($invitation->rsvpIsClosed())
         <div class="text-center p-6" style="background:rgba(245,240,232,0.55);border:1px solid var(--parchment);border-radius:2px;">
             <p class="font-display text-xl" style="color:var(--charcoal);">Las confirmaciones están cerradas</p>
             <p class="font-body text-sm mt-2" style="color:var(--olive);">El periodo para confirmar terminó el
