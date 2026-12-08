@@ -31,8 +31,16 @@ return [
     'gifts' => [
         ['name' => 'Liverpool', 'note' => 'Evento N.º 51977994', 'url' => 'https://mesaderegalos.liverpool.com.mx/milistaderegalos/51977994'],
         ['name' => 'Amazon', 'note' => 'Mesa de regalos', 'url' => 'https://www.amazon.com.mx/wedding/share/BodaDyE'],
-        // TODO: add the Revolut link/details from the couple.
-        ['name' => 'Revolut', 'note' => 'Transferencia', 'url' => null],
+        [
+            'name' => 'Transferencia bancaria',
+            'note' => 'Revolut',
+            'url' => null,
+            'transfer' => [
+                'Beneficiario' => 'D Luciano Macias & D Alvarez Zenteno',
+                'CLABE' => '170180026597923754',
+                'Banco' => 'Revolut Bank',
+            ],
+        ],
     ],
 
     'hotels' => [

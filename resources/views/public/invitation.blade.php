@@ -192,7 +192,16 @@
             <h2 class="js-hidden" data-anim>Tu presencia es nuestro mejor regalo</h2>
             <p class="font-accent italic mb-8 js-hidden" data-anim style="color:var(--olive);">Si deseas tener un detalle con nosotros:</p>
             @foreach (config('wedding.gifts') as $gift)
-                @if ($gift['url'])
+                @if (! empty($gift['transfer']))
+                    <div class="gift js-hidden" data-anim>{{ $gift['name'] }}<small>{{ $gift['note'] }}</small>
+                        @foreach ($gift['transfer'] as $label => $value)
+                            <small style="margin-top:.6rem;text-transform:uppercase;letter-spacing:.15em;font-size:.6rem;">{{ $label }}</small>
+                            <span style="font-size:.9rem;word-break:break-all;">{{ $value }}</span>
+                        @endforeach
+                        <button type="button" class="btn btn--ghost" style="margin-top:1rem;padding:.6rem 1.2rem;"
+                            onclick="navigator.clipboard.writeText('{{ $gift['transfer']['CLABE'] }}');this.textContent='CLABE copiada'">Copiar CLABE</button>
+                    </div>
+                @elseif ($gift['url'])
                     <a href="{{ $gift['url'] }}" target="_blank" rel="noopener" class="gift js-hidden" data-anim>{{ $gift['name'] }}<small>{{ $gift['note'] }}</small></a>
                 @else
                     <div class="gift js-hidden" data-anim>{{ $gift['name'] }}<small>{{ $gift['note'] }}</small></div>
