@@ -12,6 +12,106 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Main Info --}}
         <div class="lg:col-span-2 space-y-6">
+            @if ($editing)
+                <form wire:submit="save" class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+                    <h2 class="text-lg font-semibold text-gray-900">Editar Invitación</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Grupo / Familia</label>
+                            <input wire:model="form.group_name" type="text" required
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                            @error('form.group_name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input wire:model="form.email" type="email"
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                            @error('form.email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+                            <input wire:model="form.phone" type="text"
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                            @error('form.phone') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Número de Invitados</label>
+                            <input wire:model.live.debounce.400ms="form.max_guests" type="number" min="1" max="20" required
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                            @error('form.max_guests') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                            <select wire:model.live="form.status"
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                                <option value="pending">Pendiente</option>
+                                <option value="confirmed">Confirmado</option>
+                                <option value="declined">Declinado</option>
+                            </select>
+                            @error('form.status') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">¿Asiste a la boda civil?</label>
+                            <select wire:model="form.civil_ceremony"
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                                <option value="0">No (solo cocktail y recepción)</option>
+                                <option value="1">Sí (boda civil + recepción)</option>
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje Personal (Opcional)</label>
+                            <textarea wire:model="form.personal_message" rows="3"
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-5">
+                        <h3 class="text-sm font-medium text-gray-700 mb-3">Invitados</h3>
+                        <div class="space-y-3">
+                            @foreach ($guestRows as $index => $row)
+                                <div wire:key="guest-edit-{{ $row['id'] ?? 'new-'.$index }}" class="flex items-center gap-3">
+                                    <span class="text-xs text-gray-400 w-6">{{ $index + 1 }}.</span>
+                                    <input wire:model="guestRows.{{ $index }}.name" type="text"
+                                        class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition"
+                                        placeholder="{{ $index === 0 ? 'Invitado principal' : 'Acompañante '.$index }}">
+                                    @if ($form['status'] === 'confirmed')
+                                        <select wire:model="guestRows.{{ $index }}.attending"
+                                            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition">
+                                            <option value="">Sin respuesta</option>
+                                            <option value="1">Asiste</option>
+                                            <option value="0">No asiste</option>
+                                        </select>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                        @if ($form['status'] !== 'confirmed')
+                            <p class="text-xs text-gray-500 mt-3">
+                                {{ $form['status'] === 'declined' ? 'Todos los invitados se marcarán como "No asiste".' : 'Las respuestas de los invitados se reiniciarán.' }}
+                            </p>
+                        @endif
+                        @error('guestRows') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                        <button type="button" wire:click="cancelEditing"
+                            class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
+                            Cancelar
+                        </button>
+                        <button type="submit"
+                            class="px-6 py-2 text-sm font-medium text-white bg-gray-900 hover:bg-gray-800 rounded-lg transition">
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            @else
             <div class="bg-white rounded-xl border border-gray-200 p-6">
                 <div class="flex items-start justify-between mb-4">
                     <div>
@@ -118,6 +218,7 @@
                     @endforeach
                 </div>
             </div>
+            @endif
         </div>
 
         {{-- Sidebar Actions --}}
@@ -137,6 +238,19 @@
                     <button wire:click="copyMagicLink"
                         class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium py-2 px-4 rounded-lg transition">
                         Copiar Magic Link
+                    </button>
+
+                    @unless ($editing)
+                        <button wire:click="startEditing"
+                            class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium py-2 px-4 rounded-lg transition">
+                            Editar Invitación
+                        </button>
+                    @endunless
+
+                    <button wire:click="deleteInvitation"
+                        wire:confirm="¿Eliminar la invitación de {{ $invitation->group_name }}? El magic link dejará de funcionar."
+                        class="w-full bg-white hover:bg-red-50 text-red-600 border border-red-200 text-sm font-medium py-2 px-4 rounded-lg transition">
+                        Eliminar Invitación
                     </button>
                 </div>
 

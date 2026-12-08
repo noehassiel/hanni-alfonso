@@ -94,11 +94,16 @@
                                     <span class="text-gray-400 text-xs">No enviada</span>
                                 @endif
                             </td>
-                            <td class="px-4 py-3 text-right">
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
                                 <a href="{{ route('admin.dashboard') }}?view=detail&id={{ $invitation->id }}"
                                    class="text-blue-600 hover:text-blue-800 text-xs font-medium transition">
                                     Ver detalle
                                 </a>
+                                <button wire:click="deleteInvitation({{ $invitation->id }})"
+                                    wire:confirm="¿Eliminar la invitación de {{ $invitation->group_name }}? El magic link dejará de funcionar."
+                                    class="ml-3 text-red-600 hover:text-red-800 text-xs font-medium transition">
+                                    Eliminar
+                                </button>
                             </td>
                         </tr>
                     @empty

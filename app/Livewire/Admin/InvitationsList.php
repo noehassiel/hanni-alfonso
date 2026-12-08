@@ -11,6 +11,7 @@ class InvitationsList extends Component
     use WithPagination;
 
     public $search = '';
+
     public $statusFilter = 'all';
 
     public function updatingSearch()
@@ -23,12 +24,19 @@ class InvitationsList extends Component
         $this->resetPage();
     }
 
+    public function deleteInvitation(int $invitationId): void
+    {
+        Invitation::findOrFail($invitationId)->delete();
+
+        $this->dispatch('notify', type: 'success', content: 'Invitación eliminada.');
+    }
+
     public function render()
     {
         $query = Invitation::with(['guests', 'primaryGuest'])
             ->when($this->search, function ($q) {
-                $q->where('group_name', 'like', '%' . $this->search . '%')
-                  ->orWhere('email', 'like', '%' . $this->search . '%');
+                $q->where('group_name', 'like', '%'.$this->search.'%')
+                    ->orWhere('email', 'like', '%'.$this->search.'%');
             })
             ->when($this->statusFilter !== 'all', function ($q) {
                 $q->where('status', $this->statusFilter);
