@@ -29,7 +29,7 @@ return [
     ],
 
     'gifts' => [
-        ['name' => 'Liverpool', 'note' => 'Evento N.º 51977994', 'url' => 'https://mesaderegalos.liverpool.com.mx/milistaderegalos/51977994'],
+        ['name' => 'Liverpool', 'note' => 'Evento N.º 60079901', 'url' => 'https://mesaderegalos.liverpool.com.mx/milistaderegalos/60079901'],
         ['name' => 'Amazon', 'note' => 'Mesa de regalos', 'url' => 'https://www.amazon.com.mx/wedding/share/BodaDyE'],
         [
             'name' => 'Transferencia bancaria',
