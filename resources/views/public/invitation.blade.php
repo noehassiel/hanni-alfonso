@@ -79,14 +79,11 @@
     <main id="main-content" style="opacity:0;">
 
         {{-- Video de introducción --}}
-        <section id="video" class="sec" style="background:var(--green);min-height:100dvh;display:flex;flex-direction:column;justify-content:center;">
-            <p class="section-label mb-3 js-hidden" data-anim style="color:rgba(255,255,255,.7);">Nuestra historia</p>
-            <div class="max-w-3xl mx-auto js-hidden" data-anim>
-                <video id="intro-video" muted loop playsinline preload="auto" poster="{{ asset('img/video-poster.jpg') }}"
-                    style="width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;">
-                    <source src="{{ asset('video-intro-web.mp4') }}" type="video/mp4">
-                </video>
-            </div>
+        <section id="video" style="position:relative;height:100dvh;background:#000;overflow:hidden;">
+            <video id="intro-video" muted loop playsinline preload="auto" poster="{{ asset('img/video-poster.jpg') }}"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+                <source src="{{ asset('video-intro-web.mp4') }}" type="video/mp4">
+            </video>
         </section>
 
         {{-- Foto y nombre --}}
