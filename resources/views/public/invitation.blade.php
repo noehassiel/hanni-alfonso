@@ -158,8 +158,8 @@
         {{-- Ubicación --}}
         <section id="ubicacion" class="sec" style="background:var(--cream);">
             <p class="section-label mb-4 js-hidden" data-anim>Lugar del evento</p>
-            <img src="{{ asset('img/recuerdo-6.jpg') }}" alt="{{ config('wedding.venue') }}" class="mx-auto mb-6 js-hidden" data-anim
-                style="width:240px;height:240px;object-fit:cover;border-radius:50%;">
+            <img src="{{ asset('img/lugar.jpg') }}" alt="{{ config('wedding.venue') }}" loading="lazy" class="mx-auto mb-6 js-hidden" data-anim
+                style="width:100%;max-width:480px;aspect-ratio:3/2;object-fit:cover;border-radius:4px;">
             <h2 class="js-hidden" data-anim>{{ config('wedding.venue') }}</h2>
             <p class="mb-8 js-hidden" data-anim style="color:var(--olive);">{{ config('wedding.venue_address') }}</p>
             <a href="{{ config('wedding.maps_url') }}" target="_blank" rel="noopener" class="btn js-hidden" data-anim>Cómo llegar</a>
