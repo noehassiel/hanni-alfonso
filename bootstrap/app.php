@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (AuthenticationException $e, $request) {
-            if ($request->is('admin*')) {
+            if ($request->is('admin*', 'oauth/authorize')) {
                 return redirect()->guest(route('admin.login'));
             }
         });

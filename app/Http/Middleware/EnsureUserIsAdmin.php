@@ -6,20 +6,16 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class EnsureMcpToken
+class EnsureUserIsAdmin
 {
     /**
-     * Allow the request only when it carries the bearer token set in MCP_TOKEN.
+     * Allow the request only when the authenticated user is an admin.
      *
      * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $token = config('services.mcp.token');
-
-        if (blank($token) || ! hash_equals($token, (string) $request->bearerToken())) {
-            abort(401);
-        }
+        abort_unless($request->user()?->is_admin, 403);
 
         return $next($request);
     }

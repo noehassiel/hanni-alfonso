@@ -10,9 +10,11 @@ use App\Mcp\Tools\RsvpSummary;
 use App\Mcp\Tools\UpdateInvitation;
 use App\Models\Guest;
 use App\Models\Invitation;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Str;
+use Laravel\Passport\Passport;
 use Tests\TestCase;
 
 class InvitationsServerTest extends TestCase
@@ -141,10 +143,8 @@ class InvitationsServerTest extends TestCase
         $this->assertSame(['Ana', 'Luis', 'Sofía'], $invitation->guests->pluck('name')->all());
     }
 
-    public function test_http_endpoint_requires_the_configured_token(): void
+    public function test_http_endpoint_requires_an_admin_oauth_token(): void
     {
-        config(['services.mcp.token' => 'secret-token']);
-
         $initialize = [
             'jsonrpc' => '2.0',
             'id' => 1,
@@ -156,10 +156,50 @@ class InvitationsServerTest extends TestCase
             ],
         ];
 
-        $this->postJson('/mcp/invitations', $initialize)->assertUnauthorized();
-        $this->postJson('/mcp/invitations', $initialize, ['Authorization' => 'Bearer wrong'])->assertUnauthorized();
-        $this->postJson('/mcp/invitations', $initialize, ['Authorization' => 'Bearer secret-token'])
+        $this->postJson('/mcp/invitations', $initialize)
+            ->assertUnauthorized()
+            ->assertHeader('WWW-Authenticate');
+
+        Passport::actingAs(User::factory()->create());
+        $this->postJson('/mcp/invitations', $initialize)->assertForbidden();
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+
+        Passport::actingAs($admin);
+        $this->postJson('/mcp/invitations', $initialize)
             ->assertOk()
             ->assertJsonPath('result.serverInfo.name', 'Wedding Invitations');
+    }
+
+    public function test_oauth_discovery_and_authorization_go_through_admin_login(): void
+    {
+        $this->getJson('/.well-known/oauth-authorization-server')
+            ->assertOk()
+            ->assertJsonPath('registration_endpoint', url('/oauth/register'));
+
+        $clientId = $this->postJson('/oauth/register', [
+            'client_name' => 'Claude',
+            'redirect_uris' => ['https://claude.ai/api/mcp/auth_callback'],
+        ])->assertOk()->json('client_id');
+
+        $authorizeUrl = '/oauth/authorize?'.http_build_query([
+            'client_id' => $clientId,
+            'redirect_uri' => 'https://claude.ai/api/mcp/auth_callback',
+            'response_type' => 'code',
+            'scope' => 'mcp:use',
+            'code_challenge' => str_repeat('a', 43),
+            'code_challenge_method' => 'S256',
+        ]);
+
+        $this->get($authorizeUrl)->assertRedirect(route('admin.login'));
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $this->actingAs($admin, 'admin')
+            ->get($authorizeUrl)
+            ->assertOk()
+            ->assertSee('Claude');
     }
 }
