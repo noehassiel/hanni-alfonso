@@ -55,7 +55,9 @@
         .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
         .swiper-pagination-bullet-active { background: var(--green) !important; }
         #envelope-overlay { position: fixed; inset: 0; z-index: 50; background: #f3ece0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        #envelope-overlay img { width: min(100%, 520px); height: 100%; object-fit: cover; }
+        #env-stage { position: relative; height: min(100dvh, 150vw); aspect-ratio: 4 / 5; perspective: 1400px; }
+        #env-stage img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+        #env-back { z-index: 1; } #env-front { z-index: 2; } #env-flap { z-index: 3; transform-origin: 50% 8.2%; backface-visibility: visible; } #env-seal { z-index: 4; }
         .env-hint { position: absolute; bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; font-family: 'Outfit', sans-serif; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--green); animation: pulse 2s infinite; }
         @keyframes pulse { 50% { opacity: .4; } }
     </style>
@@ -65,7 +67,12 @@
         style="position:fixed;bottom:1.25rem;right:1.25rem;z-index:100;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(44,42,38,.72);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s;">♪</button>
 
     <div id="envelope-overlay" role="button" aria-label="Abrir invitación">
-        <img src="{{ asset('img/envelope.jpg') }}" alt="Sobre con sello D&E" draggable="false">
+        <div id="env-stage">
+            <img id="env-back" src="{{ asset('img/env-back.webp') }}" alt="" draggable="false">
+            <img id="env-front" src="{{ asset('img/env-front.webp') }}" alt="" draggable="false">
+            <img id="env-flap" src="{{ asset('img/env-flap.webp') }}" alt="" draggable="false">
+            <img id="env-seal" src="{{ asset('img/env-seal.webp') }}" alt="Sello D&E" draggable="false">
+        </div>
         <p class="env-hint">Toca el sello para abrir</p>
     </div>
 
@@ -299,6 +306,8 @@
                 });
             }
 
+            // The seal layer is a full-size cutout: shrink it onto the flap tip.
+            gsap.set('#env-seal', { xPercent: 0.8, yPercent: 1.7, scale: 0.225, transformOrigin: '49.5% 50.1%' });
             const overlay = document.getElementById('envelope-overlay');
             const audio = document.getElementById('env-audio');
             const mute = document.getElementById('mute-btn');
@@ -317,8 +326,15 @@
                 audio.play().catch(() => {});
                 vid.play().catch(() => {});
                 mute.style.opacity = '1'; mute.style.pointerEvents = 'auto';
-                gsap.to(overlay, { yPercent: -110, duration: 1.6, ease: 'power2.inOut',
-                    onComplete: () => overlay.remove() });
+                document.querySelector('.env-hint').style.display = 'none';
+                // Seal pops off, flap swings open, then the envelope drifts away.
+                gsap.timeline()
+                    .to('#env-seal', { scale: 0.25, duration: .25, ease: 'power2.out' })
+                    .to('#env-seal', { y: 80, opacity: 0, scale: .2, duration: .6, ease: 'power2.in' })
+                    .to('#env-flap', { rotateX: 180, duration: 1, ease: 'power2.inOut' }, '-=.3')
+                    .set('#env-flap', { zIndex: 0 }, '-=.5')
+                    .to('#env-stage', { y: '60vh', scale: .9, opacity: 0, duration: 1, ease: 'power2.in' }, '+=.1')
+                    .to(overlay, { opacity: 0, duration: .5, onComplete: () => overlay.remove() }, '-=.4');
                 gsap.to(main, { opacity: 1, duration: .8, onComplete: initPage });
             });
         });
