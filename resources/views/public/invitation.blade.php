@@ -260,6 +260,7 @@
         <footer class="sec" style="background:var(--green);">
             <img src="{{ asset('img/sello.webp') }}" alt="Sello D&E" class="mx-auto mb-4" style="width:min(60%,220px);">
             <p class="font-accent italic" style="color:rgba(255,255,255,.7);">{{ $date->translatedFormat('j \d\e F, Y') }}</p>
+            <img src="{{ asset('img/vid-divider-light.webp') }}" alt="" aria-hidden="true" class="mx-auto mt-6" style="width:min(70%,300px);opacity:.85;">
         </footer>
     </main>
 
