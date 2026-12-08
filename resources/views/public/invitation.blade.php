@@ -235,6 +235,7 @@
                 <p class="section-label mb-3">Confirmación de asistencia</p>
                 <span class="section-rule"></span>
                 <p style="font-size:1.1rem;color:var(--olive);margin-top:12px;">Los pases son personales y no transferibles.</p>
+                <p style="font-size:1.1rem;color:var(--olive);margin-top:8px;"><strong>Confirma antes del {{ \Carbon\Carbon::parse(config('wedding.rsvp_deadline'))->locale('es')->translatedFormat('j \\d\\e F') }}.</strong></p>
             </div>
             <livewire:public.rsvp-form :invitation="$invitation" />
         </section>

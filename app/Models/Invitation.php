@@ -46,6 +46,13 @@ class Invitation extends Model
         ];
     }
 
+    public static function rsvpIsClosed(): bool
+    {
+        return now('America/Mexico_City')->startOfDay()->gt(
+            Carbon::parse(config('wedding.rsvp_deadline'), 'America/Mexico_City')->startOfDay()
+        );
+    }
+
     public function guests(): HasMany
     {
         return $this->hasMany(Guest::class)->orderBy('position');

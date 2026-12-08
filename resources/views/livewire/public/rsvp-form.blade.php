@@ -1,5 +1,13 @@
 <div class="max-w-xl mx-auto px-6 pb-20 anim-fade-up delay-4">
 
+    @if (\App\Models\Invitation::rsvpIsClosed())
+        <div class="text-center p-6" style="background:rgba(245,240,232,0.55);border:1px solid var(--parchment);border-radius:2px;">
+            <p class="font-display text-xl" style="color:var(--charcoal);">Las confirmaciones están cerradas</p>
+            <p class="font-body text-sm mt-2" style="color:var(--olive);">El periodo para confirmar terminó el
+                {{ \Carbon\Carbon::parse(config('wedding.rsvp_deadline'))->locale('es')->translatedFormat('j \\d\\e F \\d\\e Y') }}.</p>
+        </div>
+    @else
+
     {{-- Honeypot --}}
     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
         <input type="text" wire:model="website" name="website" tabindex="-1" autocomplete="off">
@@ -244,5 +252,7 @@
         <img src="{{ asset('img/sello.webp') }}" class="mx-auto w-20 h-20" alt=""
             aria-hidden="true">
     </div>
+
+@endif
 
 </div>

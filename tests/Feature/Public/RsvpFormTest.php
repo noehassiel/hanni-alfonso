@@ -6,6 +6,7 @@ use App\Jobs\SendConfirmationToAdmins;
 use App\Livewire\Public\RsvpForm;
 use App\Models\Guest;
 use App\Models\Invitation;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
@@ -191,5 +192,31 @@ class RsvpFormTest extends TestCase
 
         $test->call('submit')
             ->assertHasErrors(['rate_limit']);
+    }
+
+    public function test_submission_is_blocked_after_rsvp_deadline(): void
+    {
+        config(['wedding.rsvp_deadline' => '2027-01-06']);
+        $this->travelTo(Carbon::parse('2027-01-07 10:00', 'America/Mexico_City'));
+        $invitation = $this->makeInvitation(1);
+
+        Livewire::test(RsvpForm::class, ['invitation' => $invitation])
+            ->call('submit')
+            ->assertHasErrors(['closed'])
+            ->assertSee('Las confirmaciones están cerradas');
+
+        $this->assertDatabaseHas('invitations', ['id' => $invitation->id, 'status' => 'pending']);
+    }
+
+    public function test_submission_is_allowed_on_deadline_day(): void
+    {
+        config(['wedding.rsvp_deadline' => '2027-01-06']);
+        $this->travelTo(Carbon::parse('2027-01-06 23:00', 'America/Mexico_City'));
+        Queue::fake();
+        $invitation = $this->makeInvitation(1);
+
+        Livewire::test(RsvpForm::class, ['invitation' => $invitation])
+            ->call('submit')
+            ->assertHasNoErrors(['closed']);
     }
 }

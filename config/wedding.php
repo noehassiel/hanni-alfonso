@@ -7,6 +7,9 @@ return [
 
     // TODO: confirm the real date and times with the couple.
     'date' => '2027-03-06',
+
+    // Last day guests can send or change their RSVP (inclusive, Mexico City time).
+    'rsvp_deadline' => '2027-01-06',
     'start_time' => '16:00',
     'end_time' => '23:59',
 
