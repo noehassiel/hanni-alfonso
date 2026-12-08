@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
+        Passport::tokensCan(['mcp:use' => 'Usar el servidor MCP de invitaciones']);
         Passport::authorizationView(fn (array $parameters) => view('mcp.authorize', $parameters));
     }
 

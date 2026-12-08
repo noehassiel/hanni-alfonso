@@ -213,6 +213,6 @@ class InvitationsServerTest extends TestCase
         $this->actingAs($admin, 'admin')
             ->get($authorizeUrl)
             ->assertOk()
-            ->assertSee('Claude');
+            ->assertSee(['Autorizar a Claude', 'Usar el servidor MCP de invitaciones']);
     }
 }
