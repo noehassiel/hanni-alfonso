@@ -46,10 +46,10 @@ class Invitation extends Model
         ];
     }
 
-    /** Guests who already responded may keep editing after the deadline; new responses are blocked. */
+    /** Only guests who already confirmed may keep editing after the deadline; new responses are blocked. */
     public function rsvpIsClosed(): bool
     {
-        return $this->status === 'pending' && static::rsvpDeadlinePassed();
+        return $this->status !== 'confirmed' && static::rsvpDeadlinePassed();
     }
 
     public static function rsvpDeadlinePassed(): bool

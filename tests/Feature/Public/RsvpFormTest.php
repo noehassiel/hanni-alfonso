@@ -236,4 +236,18 @@ class RsvpFormTest extends TestCase
 
         $this->assertDatabaseHas('invitations', ['id' => $invitation->id, 'status' => 'declined']);
     }
+
+    public function test_declined_guest_cannot_edit_after_deadline(): void
+    {
+        config(['wedding.rsvp_deadline' => '2027-01-06']);
+        $this->travelTo(Carbon::parse('2027-01-07 10:00', 'America/Mexico_City'));
+        $invitation = $this->makeInvitation(1);
+        $invitation->update(['status' => 'declined']);
+
+        Livewire::test(RsvpForm::class, ['invitation' => $invitation->fresh('guests')])
+            ->call('submit')
+            ->assertHasErrors(['closed']);
+
+        $this->assertDatabaseHas('invitations', ['id' => $invitation->id, 'status' => 'declined']);
+    }
 }
