@@ -224,7 +224,7 @@
             class="mt-10 w-full font-body text-xs tracking-[0.3em] uppercase transition-all duration-300 flex items-center justify-center gap-2"
             style="background:var(--autumn-burgundy);color:var(--cream);border:none;border-radius:2px;
                        min-height:52px;letter-spacing:0.3em;cursor:pointer;"
-            x-data @mouseenter="$el.style.background='#9a2424'"
+            x-data @mouseenter="$el.style.background='#5a5f3b'"
             @mouseleave="$el.style.background='var(--autumn-burgundy)'" wire:loading.class="opacity-50 cursor-not-allowed">
             <span wire:loading.remove wire:target="submit">Confirmar asistencia</span>
             <span wire:loading wire:target="submit" class="flex items-center gap-2">
@@ -241,7 +241,7 @@
 
     {{-- Bottom flourish --}}
     <div class="mt-12 text-center">
-        <img src="{{ asset('img/wax-seal-removebg-preview.png') }}" class="mx-auto w-20 h-20" alt=""
+        <img src="{{ asset('img/sello.webp') }}" class="mx-auto w-20 h-20" alt=""
             aria-hidden="true">
     </div>
 

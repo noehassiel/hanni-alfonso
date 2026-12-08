@@ -236,7 +236,7 @@
         </section>
 
         <footer class="sec" style="background:var(--green);">
-            <img src="{{ asset('img/logo-de-light.jpg') }}" alt="D&E" class="mx-auto" style="width:min(100%,360px);">
+            <img src="{{ asset('img/sello.webp') }}" alt="Sello D&E" class="mx-auto mb-4" style="width:min(60%,220px);">
             <p class="font-accent italic" style="color:rgba(255,255,255,.7);">{{ $date->translatedFormat('j \d\e F, Y') }}</p>
         </footer>
     </main>

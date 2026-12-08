@@ -23,6 +23,9 @@
             --blush: #d4bfb0;
             --charcoal: #2c2a26;
             --charcoal-soft: #3d3a34;
+            --autumn-burgundy: #464a2f;
+            --autumn-sienna: #8c4a2a;
+            --autumn-amber: #b8a57d;
         }
 
         .font-display { font-family: 'Playfair Display', Georgia, serif; }
