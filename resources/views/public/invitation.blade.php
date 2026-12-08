@@ -116,7 +116,6 @@
                 @if ($invitation->personal_message)
                     <p class="font-accent italic js-hidden" data-anim style="color:var(--olive);">{{ $invitation->personal_message }}</p>
                 @endif
-                <p class="mt-4 js-hidden" data-anim style="color:var(--charcoal);font-size:1.4rem;font-family:'Playfair Display',serif;">{{ $invitation->group_name }}</p>
             </div>
         </section>
 
