@@ -58,6 +58,11 @@
         #env-stage { position: relative; height: min(100dvh, 150vw); aspect-ratio: 4 / 5; perspective: 1400px; }
         #env-stage img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
         #env-back { z-index: 1; } #env-front { z-index: 2; } #env-flap { z-index: 3; transform-origin: 50% 8.2%; backface-visibility: visible; } #env-seal { z-index: 4; }
+        .swipe-hint { position: absolute; bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: .25rem; color: #fff; font-family: 'Outfit', sans-serif; font-size: .7rem; letter-spacing: .35em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); animation: swipe-bounce 1.8s ease-in-out infinite; pointer-events: none; }
+        #video::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); pointer-events: none; }
+        .swipe-hint { z-index: 2; }
+        .swipe-hint svg { width: 22px; height: 22px; }
+        @keyframes swipe-bounce { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(10px); opacity: 1; } }
         .env-hint { position: absolute; bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; font-family: 'Outfit', sans-serif; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--green); animation: pulse 2s infinite; }
         @keyframes pulse { 50% { opacity: .4; } }
     </style>
@@ -84,6 +89,10 @@
                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
                 <source src="{{ asset('video-intro-web.mp4') }}" type="video/mp4">
             </video>
+            <div class="swipe-hint" aria-hidden="true">
+                <span>Deslizar</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
         </section>
 
         {{-- Foto y nombre --}}
