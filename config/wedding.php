@@ -20,7 +20,7 @@ return [
     'verse' => 'Sobre todo, vístanse de amor, que es el vínculo perfecto.',
     'verse_ref' => 'Colosenses 3:14',
 
-    'parents_groom' => ['María de la Cruz Macías Alferes', 'José Manuel Luciano Carlos'],
+    'parents_groom' => ['José Manuel Luciano Carlos', 'María de la Cruz Macías Alferes'],
     'parents_bride' => ['Alejandro Álvarez Santos', 'Leonorilda Zenteno'],
 
     'gifts' => [
